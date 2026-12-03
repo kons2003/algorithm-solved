@@ -11,20 +11,19 @@ public class Main {
         char[] str = br.readLine().toCharArray();
         char[] bomb = br.readLine().toCharArray();
 
-        char[] result = new char[str.length];
-        int index = 0; // result의 현재 인덱스
+        int index = 0;
 
         for (int i = 0; i < str.length; i++) {
-            result[index++] = str[i];
+            str[index++] = str[i];
 
             // result의 문자열 길이가 폭발 문자열 이상이고, 마지막 글자가 같을 때
-            if (index >= bomb.length && result[index - 1] == bomb[bomb.length - 1]) {
+            if (index >= bomb.length && str[index - 1] == bomb[bomb.length - 1]) {
                 boolean isSame = true;
                 int startIndex = index - bomb.length;
 
                 // 폭발 문자열과 같은지 검사
                 for (int j = 0; j < bomb.length; j++) {
-                    if (result[startIndex + j] != bomb[j]) { // 하나라도 다르면 멈춤
+                    if (str[startIndex + j] != bomb[j]) { // 하나라도 다르면 멈춤
                         isSame = false;
                         break;
                     }
@@ -41,7 +40,7 @@ public class Main {
         if (index == 0) {
             bw.write("FRULA");
         } else {
-            bw.write(result, 0, index);
+            bw.write(str, 0, index);
         }
         bw.flush();
     }
